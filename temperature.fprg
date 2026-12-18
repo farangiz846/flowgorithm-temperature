@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Untitled Program"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value="Created with Flowonline2 - PiBOH under AGPL-3.0"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="item,temp" type="Integer" array="False" size=""/>
+            <declare name="real result" type="Real" array="False" size=""/>
+            <declare name="count" type="Integer" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <do expression="item!=0">
+                <output expression="&quot;1-Цельсий в Фарангейт,2-Фарангейт в Цельсий,3-Цельсий в Кельвины,0-выход&quot;" newline="True"/>
+                <input variable="item"/>
+                <if expression="item==2">
+                    <then>
+                        <input variable="temp"/>
+                        <assign variable="result" expression="(temp-32)*5/9"/>
+                        <if expression="result&lt;-273">
+                            <then>
+                                <output expression="&quot;ниже абсолютного нуля&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Результат:&quot;&amp;result" newline="True"/>
+                            </else>
+                        </if>
+                        <assign variable="count" expression="count+1"/>
+                    </then>
+                    <else>
+                    </else>
+                </if>
+                <if expression="item==1">
+                    <then>
+                        <input variable="temp"/>
+                        <if expression="temp&lt;-273">
+                            <then>
+                                <output expression="&quot;ниже абсолютно нуля&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <assign variable="result" expression="**temp 9/5+32**"/>
+                                <output expression="&quot;Результат:&quot; &amp; result" newline="True"/>
+                            </else>
+                        </if>
+                        <assign variable="count" expression="count+1"/>
+                    </then>
+                    <else>
+                    </else>
+                </if>
+                <if expression="item==3">
+                    <then>
+                        <input variable="temp"/>
+                        <if expression="temp&lt;-273">
+                            <then>
+                                <output expression="&quot;ниже абсолютно нуля&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <assign variable="result" expression="temp+273"/>
+                                <output expression="&quot;Результат:&quot;&amp; result" newline="True"/>
+                            </else>
+                        </if>
+                        <assign variable="count" expression="count+1"/>
+                    </then>
+                    <else>
+                    </else>
+                </if>
+                <if expression="item&lt;0 or item&gt;3">
+                    <then>
+                        <output expression="&quot;нет такого пункта&quot;" newline="True"/>
+                    </then>
+                    <else>
+                    </else>
+                </if>
+            </do>
+            <output expression="&quot;До сведание&quot;" newline="True"/>
+            <output expression="&quot;Переводов: &amp; count&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
