@@ -9,7 +9,7 @@
         <parameters/>
         <body>
             <declare name="item,temp" type="Integer" array="False" size=""/>
-            <declare name="real result" type="Real" array="False" size=""/>
+            <declare name="result" type="Real" array="False" size=""/>
             <declare name="count" type="Integer" array="False" size=""/>
             <assign variable="count" expression="0"/>
             <do expression="item!=0">
@@ -40,7 +40,7 @@
                                 <output expression="&quot;ниже абсолютно нуля&quot;" newline="True"/>
                             </then>
                             <else>
-                                <assign variable="result" expression="**temp 9/5+32**"/>
+                                <assign variable="result" expression="temp* 9/5+32"/>
                                 <output expression="&quot;Результат:&quot; &amp; result" newline="True"/>
                             </else>
                         </if>
@@ -74,8 +74,8 @@
                     </else>
                 </if>
             </do>
-            <output expression="&quot;До сведание&quot;" newline="True"/>
-            <output expression="&quot;Переводов: &amp; count&quot;" newline="True"/>
+            <output expression="&quot;До свидания&quot;" newline="True"/>
+            <output expression="&quot;Переводов:&quot; &amp; count" newline="True"/>
         </body>
     </function>
 </flowgorithm>
